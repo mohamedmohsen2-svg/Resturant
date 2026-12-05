@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمرة برجر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d62828;--yel:#f5b21a;--ink:#1c1410;--mute:#6b5a50;--cream:#fff6ec}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 'Cairo',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:72px 24px}
+.disp{font-family:'Lalezar',sans-serif;font-weight:400;line-height:1.15}
+h2.disp{margin:0;font-size:48px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:800;min-height:44px;padding:10px 24px}
+.wm{position:fixed;inset:0;z-index:50;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' transform='rotate(-28 180 110)' font-family='Cairo,Arial' font-weight='800' font-size='30' fill='rgba(28,20,16,0.07)'%3EMohamed Imam%3C/text%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:10;background:var(--red);color:#fff}
+nav{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between}
+.links{display:flex;gap:28px;font-weight:700}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .wrap{padding-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero h1{margin:0;font-size:76px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.tab{border-radius:999px;padding:8px 22px;min-height:44px;font-weight:700;border:2px solid #e6d6c8;background:#fff;color:var(--ink)}
+.tab[aria-selected=true],.tab[aria-checked=true]{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--cream);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .pic{height:150px;border-radius:16px;background:#ffe3cc;display:flex;align-items:center;justify-content:center}
+.tag{align-self:start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px}
+.card h3{margin:0;font-size:20px;font-weight:800}
+.card p{margin:0;color:var(--mute);font-size:15px;flex-grow:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:800;font-size:20px;white-space:nowrap}
+.dark{background:var(--ink);color:#fff;border:0}
+.bar{margin-top:32px;background:var(--ink);color:#fff;border-radius:20px;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+#order{background:var(--ink);color:#fff}
+.cols{display:flex;flex-wrap:wrap;gap:28px;align-items:start}
+.box{flex:1 1 380px;background:#2a201b;border-radius:26px;padding:26px}
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #3a2e27}
+.q{width:44px;height:44px;border-radius:50%;font-size:20px;font-weight:800}
+.sum{display:flex;justify-content:space-between}
+form{flex:1 1 420px;background:#fff;color:var(--ink);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:18px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+input,textarea,select{font-size:16px;font-weight:400;padding:12px 14px;border:2px solid #e6d6c8;border-radius:12px;min-height:48px;background:#fff;color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg .tab{border-radius:14px;font-weight:800}
+.err{margin:0;color:#b3261e;font-weight:700}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.offer{border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.offer .disp{font-size:40px}
+.offer p{margin:0}
+.offer b{margin-top:auto;font-size:30px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.steps li{display:flex;gap:16px;align-items:start}
+.steps span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mute{color:var(--mute)}
+.br{background:#fff;border-radius:20px;padding:22px;display:flex;gap:14px;align-items:start}
+footer{background:var(--ink);color:#e8ddd6}
+footer .wrap{padding:48px 24px 28px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+footer .col{display:flex;flex-direction:column;gap:6px}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-18px)}}
+.st{animation:steam 3s ease-in-out infinite}
+@media(max-width:700px){.links{display:none}.hero h1{font-size:44px}h2.disp{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+
+<header><nav>
+<a href="#top" style="display:flex;align-items:center;gap:10px">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#f5b21a"/><path d="M22 8c5 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-6 4-9 0 4 2 6 4 6-2-5 0-9 1-13z" fill="#d62828"/></svg>
+<span class="disp" style="font-size:30px;line-height:1">جمرة برجر</span></a>
+<div class="links"><a href="#menu">القائمة</a><a href="#order">الطلب</a><a href="#offers">العروض</a><a href="#delivery">التوصيل</a><a href="#branches">الفروع</a><a href="#about">من نحن</a></div>
+<a href="#order" class="pill" style="background:var(--yel);color:var(--ink)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+السلة (<span id="navCount">٠</span>)</a>
+</nav></header>
+
+<section id="top" class="hero"><div class="wrap">
+<div style="flex:1 1 420px">
+<p style="display:inline-block;margin:0 0 16px;background:rgba(0,0,0,.18);padding:6px 16px;border-radius:999px;font-weight:700">مشوي على الفحم · طازج كل يوم</p>
+<h1 class="disp">مذاق الجمر<br>في كل قضمة</h1>
+<p style="margin:20px 0 32px;font-size:19px;max-width:30em;color:#ffe9e4">لحم بقري طازج نفرمه يوميًا في الفرع، وخبز بريوش نخبزه كل صباح، وصلصات من وصفتنا الخاصة. وجبتك جاهزة خلال خمس دقائق، أو تصلك ساخنة إلى باب منزلك.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a href="#menu" class="pill" style="background:var(--yel);color:var(--ink);font-size:18px;padding:14px 32px">اطلب الآن</a>
+<a href="#offers" class="pill" style="border:2px solid #fff;font-size:18px;padding:12px 30px">تصفّح العروض</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:32px;margin-top:40px">
+<div><div class="disp" style="font-size:34px;color:var(--yel)">٥ دقائق</div><div style="color:#ffe9e4">متوسط وقت التحضير</div></div>
+<div><div class="disp" style="font-size:34px;color:var(--yel)">٢٤ ساعة</div><div style="color:#ffe9e4">في فروع مختارة</div></div>
+<div><div class="disp" style="font-size:34px;color:var(--yel)">١٠٠٪</div><div style="color:#ffe9e4">لحم بقري طازج</div></div>
+</div>
+</div>
+<div style="flex:1 1 380px;display:flex;justify-content:center">
+<svg viewBox="0 0 520 460" style="width:100%;max-width:540px;height:auto" role="img" aria-label="برجر جمرة بطبقتين من اللحم والجبن والخس">
+<circle cx="260" cy="230" r="215" fill="#b81f22"/><circle cx="260" cy="230" r="170" fill="#f5b21a" opacity=".16"/>
+<g class="st"><path d="M200 70c-12 18 12 26 0 44" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<g class="st" style="animation-delay:1s"><path d="M262 54c-12 18 12 26 0 44" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<g class="st" style="animation-delay:2s"><path d="M324 70c-12 18 12 26 0 44" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<ellipse cx="260" cy="400" rx="190" ry="22" fill="#000" opacity=".22"/>
+<path d="M88 340h344c0 34-30 56-70 56H158c-40 0-70-22-70-56z" fill="#d98a2b"/><path d="M88 340h344v10H88z" fill="#c07320"/>
+<rect x="80" y="300" width="360" height="42" rx="21" fill="#4a2615"/><rect x="80" y="300" width="360" height="12" rx="6" fill="#6b3a20"/>
+<path d="M76 296l28 22 26-22 28 22 26-22 28 22 26-22 28 22 26-22 28 22 26-22 28 22 26-22 28 22 18-14v-10H76z" fill="#ffc933"/>
+<rect x="84" y="244" width="352" height="46" rx="23" fill="#4a2615"/><rect x="84" y="244" width="352" height="12" rx="6" fill="#6b3a20"/>
+<path d="M70 242c20-16 30 6 48-8s30 8 48-6 30 8 48-6 30 8 48-6 30 8 48-6 30 8 48-6 30 8 48-4l6 8c-20 14-30-6-48 6s-30-8-48 6-30-8-48 6-30-8-48 6-30-8-48 6-30-8-48 6-30-6-48 6z" fill="#5fb336"/>
+<rect x="110" y="226" width="80" height="16" rx="8" fill="#e0412f"/><rect x="220" y="222" width="80" height="16" rx="8" fill="#e0412f"/><rect x="330" y="226" width="80" height="16" rx="8" fill="#e0412f"/>
+<path d="M84 222c0-82 78-120 176-120s176 38 176 120z" fill="#e29a3a"/>
+<path d="M120 196c10-50 70-78 140-78" stroke="#f3bd6a" stroke-width="14" fill="none" stroke-linecap="round"/>
+<g fill="#fff3d6"><ellipse cx="190" cy="150" rx="7" ry="4"/><ellipse cx="240" cy="136" rx="7" ry="4"/><ellipse cx="300" cy="140" rx="7" ry="4"/><ellipse cx="350" cy="168" rx="7" ry="4"/><ellipse cx="270" cy="176" rx="7" ry="4"/><ellipse cx="210" cy="190" rx="7" ry="4"/><ellipse cx="160" cy="184" rx="7" ry="4"/></g>
+</svg>
+</div>
+</div></section>
+
+<section id="menu" class="wrap">
+<h2 class="disp">قائمة الطعام</h2>
+<p class="mute" style="margin:6px 0 28px">اختر الصنف واضغط «أضف» ليُضاف إلى سلتك فورًا. الأسعار بالجنيه المصري.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="grid" id="items"></div>
+<div class="bar" id="bar" role="status" hidden><div><strong>في سلتك <span id="barCount"></span> من الأصناف</strong> · الإجمالي <span id="barTotal"></span> ج.م</div><a href="#order" class="pill" style="background:var(--yel);color:var(--ink)">أكمل الطلب</a></div>
+</section>
+
+<section id="order"><div class="wrap">
+<h2 class="disp" style="color:var(--yel)">أتمم طلبك</h2>
+<p style="margin:6px 0 32px;color:#e8ddd6">راجع طلبك، واختر التوصيل أو الاستلام من الفرع، ثم أكّد.</p>
+<div id="done" role="status" hidden style="background:#fff;color:var(--ink);border-radius:26px;padding:40px;display:flex;flex-direction:column;gap:12px;align-items:start">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2e8b3a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>
+<h3 style="margin:0;font-size:28px;font-weight:800" id="doneTitle"></h3>
+<p class="mute" style="margin:0" id="doneInfo"></p>
+<button class="pill" style="background:var(--red);color:#fff;border:0" id="newOrder">طلب جديد</button>
+</div>
+<div class="cols" id="checkout">
+<div class="box">
+<h3 style="margin:0 0 16px;font-size:22px;font-weight:800">سلة المشتريات</h3>
+<div id="empty" style="padding:28px 0;color:#e8ddd6">سلتك فارغة. <a href="#menu" style="color:var(--yel);font-weight:800">تصفّح القائمة</a></div>
+<div id="lines"></div>
+<div style="display:grid;gap:8px;margin-top:18px">
+<div class="sum"><span style="color:#c9bbb2">المجموع الفرعي</span><span id="sub"></span></div>
+<div class="sum"><span style="color:#c9bbb2">رسوم التوصيل</span><span id="fee"></span></div>
+<div class="sum" style="font-size:22px;font-weight:800;color:var(--yel);padding-top:8px;border-top:1px solid #3a2e27"><span>الإجمالي</span><span id="grand"></span></div>
+</div>
+<button id="clear" hidden style="margin-top:14px;background:none;color:#c9bbb2;border:0;padding:10px 0;min-height:44px;font-weight:700;text-decoration:underline">إفراغ السلة</button>
+</div>
+<form id="form" novalidate>
+<div class="seg" role="radiogroup" aria-label="طريقة الاستلام">
+<button type="button" class="tab" role="radio" data-mode="delivery">توصيل إلى المنزل</button>
+<button type="button" class="tab" role="radio" data-mode="pickup">استلام من الفرع</button>
+</div>
+<label>الاسم<input id="fName" type="text" autocomplete="name"></label>
+<label>رقم الهاتف المحمول<input id="fPhone" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" style="text-align:right"></label>
+<label id="addrWrap">العنوان بالتفصيل<textarea id="fAddr" rows="3" placeholder="المنطقة، الشارع، رقم المبنى، الطابق، رقم الشقة" style="resize:vertical"></textarea></label>
+<label id="branchWrap" hidden>الفرع<select id="fBranch"></select></label>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">طريقة الدفع</legend>
+<div style="display:flex;flex-wrap:wrap;gap:10px" id="pays"></div></fieldset>
+<label>ملاحظات (اختياري)<input id="fNote" type="text" placeholder="مثال: بدون بصل"></label>
+<p class="err" id="err" role="alert" hidden></p>
+<button type="submit" class="pill" style="background:var(--red);color:#fff;border:0;justify-content:center;font-size:18px;min-height:52px">تأكيد الطلب · <span id="grand2"></span> ج.م</button>
+</form>
+</div>
+</div></section>
+
+<section id="offers" style="background:var(--yel)"><div class="wrap">
+<h2 class="disp" style="margin-bottom:28px">عروض الأسبوع</h2>
+<div class="offers">
+<div class="offer" style="background:var(--red);color:#fff"><span class="disp">وجبة العائلة</span><p style="color:#ffe9e4">أربعة برجر كلاسيك، وبطاطس مقلية كبيرة عدد ٢، وأربعة مشروبات، وعلبة ناجتس من ٩ قطع.</p><div style="margin-top:auto;display:flex;align-items:baseline;gap:12px"><b style="margin:0">٧٩٩ ج.م</b><s style="color:#ffc7bd">٩٨٠ ج.م</s></div></div>
+<div class="offer" style="background:var(--ink);color:#fff"><span class="disp" style="color:var(--yel)">اثنان بسعر واحد</span><p style="color:#e8ddd6">كل يوم ثلاثاء من الثالثة حتى السادسة مساءً على برجر الجمرة المزدوج، في الفروع وعبر التطبيق.</p><b>٢٤٥ ج.م</b></div>
+<div class="offer" style="background:#fff"><span class="disp" style="color:var(--red)">وجبة الطلاب</span><p class="mute">تشيز برجر، وبطاطس مقلية وسط، ومشروب. يُرجى إبراز البطاقة الجامعية.</p><b>١٤٩ ج.م</b></div>
+</div>
+</div></section>
+
+<section id="delivery" class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 380px">
+<h2 class="disp">تصلك ساخنة خلال ٣٠ دقيقة</h2>
+<p class="mute" style="margin:14px 0 28px;font-size:18px">اطلب عبر الموقع أو التطبيق، وتابع المندوب على الخريطة حتى باب منزلك.</p>
+<ol class="steps">
+<li><span>١</span><div><strong>اختر وجبتك</strong><div class="mute">من القائمة، وخصّص الإضافات كما تحب.</div></div></li>
+<li><span>٢</span><div><strong>ادفع بالطريقة التي تناسبك</strong><div class="mute">نقدًا، أو بالبطاقة، أو عبر المحفظة الإلكترونية.</div></div></li>
+<li><span>٣</span><div><strong>استلم وجبتك ساخنة</strong><div class="mute">في حقيبة حرارية مغلقة بختم الفرع.</div></div></li>
+</ol>
+</div>
+<div style="flex:1 1 340px;background:var(--red);color:#fff;border-radius:30px;padding:36px;display:flex;flex-direction:column;gap:18px">
+<span class="disp" style="font-size:44px;color:var(--yel)">تطبيق جمرة</span>
+<p style="margin:0;color:#ffe9e4">حمّل التطبيق واكسب نقطة مقابل كل جنيه تنفقه، ثم استبدل نقاطك بوجبات مجانية.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#top" style="background:#fff;color:var(--ink);border-radius:14px;padding:12px 20px;font-weight:800">App Store</a><a href="#top" style="background:#fff;color:var(--ink);border-radius:14px;padding:12px 20px;font-weight:800">Google Play</a></div>
+</div>
+</section>
+
+<section id="branches" style="background:var(--cream)"><div class="wrap">
+<h2 class="disp" style="margin-bottom:28px">فروعنا</h2>
+<div class="grid" id="brList"></div>
+</div></section>
+
+<section id="about" class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
+<h2 class="disp" style="grid-column:1/-1">لماذا جمرة؟</h2>
+<div><h3 style="margin:0 0 6px;font-size:20px;color:var(--red)">لحم يُفرم في الفرع</h3><p class="mute" style="margin:0">لا نستخدم لحمًا مجمّدًا؛ نفرم اللحم كل صباح ونشويه على الفحم أمامك.</p></div>
+<div><h3 style="margin:0 0 6px;font-size:20px;color:var(--red)">خبز من فرننا</h3><p class="mute" style="margin:0">بريوش طري بالزبدة، يُخبز يوميًا ويُحمّص عند الطلب.</p></div>
+<div><h3 style="margin:0 0 6px;font-size:20px;color:var(--red)">مطبخ مفتوح</h3><p class="mute" style="margin:0">شاهد وجبتك وهي تُحضَّر، ونظافة المطبخ أمام عينيك.</p></div>
+<div><h3 style="margin:0 0 6px;font-size:20px;color:var(--red)">ركن للأطفال</h3><p class="mute" style="margin:0">وجبة صغيرة مع لعبة، ومساحة للعب في الفروع الكبيرة.</p></div>
+</section>
+
+<footer>
+<div class="wrap">
+<div style="max-width:320px"><div class="disp" style="font-size:34px;color:var(--yel)">جمرة برجر</div><p style="margin:10px 0 0">برجر مشوي على الفحم، طازج كل يوم.</p></div>
+<div class="col"><strong style="color:#fff">الموقع</strong><a href="#menu">القائمة</a><a href="#offers">العروض</a><a href="#branches">الفروع</a></div>
+<div class="col"><strong style="color:#fff">الشركة</strong><a href="#about">من نحن</a><a href="#top">الوظائف</a><a href="#top">الامتياز التجاري</a></div>
+<div class="col"><strong style="color:#fff">تواصل معنا</strong><a href="#order">اطلب عبر الموقع</a><a href="#delivery">تطبيق جمرة</a></div>
+</div>
+<div style="max-width:1240px;margin:0 auto;padding:18px 24px 28px;border-top:1px solid #3a2e27;font-size:14px">© ٢٠٢٦ جمرة برجر. جميع الحقوق محفوظة.</div>
+</footer>
+
+<script>
+{
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const cats = [['burger','برجر'],['chicken','دجاج'],['side','أطباق جانبية'],['drink','مشروبات'],['dessert','حلويات']];
+const menu = [
+  {id:'b1',c:'burger',name:'برجر الجمرة الكلاسيك',desc:'شريحة لحم ١٥٠ جرامًا، وجبن شيدر، وخس، وطماطم، وصلصة جمرة.',price:165,tag:'الأكثر طلبًا'},
+  {id:'b2',c:'burger',name:'برجر الجمرة المزدوج',desc:'شريحتا لحم، وطبقتان من الشيدر، وبصل مكرمل، ومخلل.',price:245},
+  {id:'b3',c:'burger',name:'تشيز برجر',desc:'لحم، وشيدر ذائب، ومخلل، وكاتشب، وخردل.',price:120},
+  {id:'b4',c:'burger',name:'برجر المشروم',desc:'لحم، ومشروم سوتيه، وجبن سويسري، وصلصة الكمأة.',price:210,tag:'جديد'},
+  {id:'b5',c:'burger',name:'البرجر الحار',desc:'لحم، وهالبينو، وصلصة فلفل حار مدخنة، وبصل مقرمش.',price:190},
+  {id:'b6',c:'burger',name:'برجر الأطفال',desc:'شريحة صغيرة بالجبن، مع لعبة وعصير.',price:110},
+  {id:'c1',c:'chicken',name:'برجر الدجاج المقرمش',desc:'صدر دجاج مقرمش، وسلطة كول سلو، ومايونيز.',price:155},
+  {id:'c2',c:'chicken',name:'ناجتس ٩ قطع',desc:'مع صلصتين من اختيارك.',price:130},
+  {id:'c3',c:'chicken',name:'أجنحة جمرة ٦ قطع',desc:'متبّلة ومشوية على الفحم.',price:145,tag:'جديد'},
+  {id:'s1',c:'side',name:'بطاطس مقلية كبيرة',desc:'بطاطس مقرمشة بملح البحر.',price:60},
+  {id:'s2',c:'side',name:'بطاطس بالجبن',desc:'بطاطس مقلية بصلصة الشيدر والبصل الأخضر.',price:85},
+  {id:'s3',c:'side',name:'حلقات البصل',desc:'ثماني حلقات مقرمشة مع صلصة الرانش.',price:70},
+  {id:'d1',c:'drink',name:'مشروب غازي',desc:'حجم كبير مع الثلج.',price:40},
+  {id:'d2',c:'drink',name:'ميلك شيك',desc:'فانيليا أو شوكولاتة أو فراولة.',price:95},
+  {id:'d3',c:'drink',name:'ليمون بالنعناع',desc:'طازج ومثلّج.',price:55},
+  {id:'e1',c:'dessert',name:'آيس كريم كون',desc:'فانيليا بصلصة الكراميل.',price:35},
+  {id:'e2',c:'dessert',name:'براوني ساخن',desc:'مع كرة آيس كريم.',price:90}
+];
+const branches = [
+  {name:'فرع المعادي',area:'شارع ٩، المعادي، القاهرة',hours:'مفتوح على مدار الساعة'},
+  {name:'فرع مدينة نصر',area:'شارع عباس العقاد، القاهرة',hours:'من ١٠ صباحًا حتى ٢ بعد منتصف الليل'},
+  {name:'فرع الشيخ زايد',area:'المحور المركزي، الجيزة',hours:'من ١٠ صباحًا حتى ١ بعد منتصف الليل'},
+  {name:'فرع الإسكندرية',area:'طريق الكورنيش، سيدي جابر',hours:'مفتوح على مدار الساعة'}
+];
+const pics = {
+  burger:'<svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><path d="M10 40c0-22 22-34 50-34s50 12 50 34z" fill="#e29a3a"/><path d="M6 44c8-6 12 4 20-2s12 4 20-2 12 4 20-2 12 4 20-2 12 4 20-2 12 4 18-2v6H6z" fill="#5fb336"/><rect x="8" y="52" width="104" height="14" rx="7" fill="#4a2615"/><path d="M8 50l10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8v-4H8z" fill="#ffc933"/><path d="M10 70h100c0 12-10 18-22 18H32c-12 0-22-6-22-18z" fill="#d98a2b"/></svg>',
+  chicken:'<svg width="110" height="96" viewBox="0 0 110 96" aria-hidden="true"><path d="M30 20c20-14 54-8 60 16 6 22-10 42-34 44-12 1-18 8-20 14l-12-6c4-6 2-14-4-20C8 56 12 32 30 20z" fill="#d98a2b"/><path d="M40 30c10-6 26-6 34 4" stroke="#f3bd6a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="22" cy="90" r="6" fill="#fff3d6"/><circle cx="14" cy="84" r="6" fill="#fff3d6"/></svg>',
+  side:'<svg width="90" height="110" viewBox="0 0 90 110" aria-hidden="true"><g fill="#ffc933"><rect x="18" y="6" width="10" height="50" rx="3"/><rect x="32" y="0" width="10" height="56" rx="3"/><rect x="46" y="4" width="10" height="52" rx="3"/><rect x="60" y="8" width="10" height="48" rx="3"/></g><path d="M8 40h74l-8 66H16z" fill="#d62828"/><path d="M30 66c4 8 26 8 30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  drink:'<svg width="80" height="110" viewBox="0 0 80 110" aria-hidden="true"><rect x="44" y="0" width="6" height="30" rx="3" fill="#1c1410" transform="rotate(12 47 15)"/><rect x="8" y="22" width="64" height="12" rx="6" fill="#fff"/><path d="M12 34h56l-8 72H20z" fill="#d62828"/><rect x="18" y="56" width="44" height="22" fill="#f5b21a"/></svg>',
+  dessert:'<svg width="80" height="110" viewBox="0 0 80 110" aria-hidden="true"><circle cx="40" cy="30" r="22" fill="#fff3d6"/><circle cx="28" cy="40" r="16" fill="#f7d9e0"/><circle cx="52" cy="40" r="16" fill="#fff3d6"/><path d="M14 48h52L44 106h-8z" fill="#e29a3a"/><path d="M24 60l30 14M20 72l26 12M30 54l24 12" stroke="#c07320" stroke-width="3"/></svg>'
+};
+const S = { tab:'burger', cart:{}, mode:'delivery', pay:'cash' };
+const totals = () => { let count = 0, total = 0; for (const m of menu) { const q = S.cart[m.id] || 0; count += q; total += q * m.price; } const fee = S.mode === 'delivery' && count ? 25 : 0; return { count, total, fee }; };
+
+function renderTabs() {
+  $('tabs').innerHTML = cats.map(([id, l]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}">${l}</button>`).join('');
+}
+function renderItems() {
+  $('items').innerHTML = menu.filter(m => m.c === S.tab).map(m => `<article class="card"><div class="pic">${pics[m.c]}</div>${m.tag ? `<span class="tag">${esc(m.tag)}</span>` : ''}<h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="row"><span class="price">${ar(m.price)} ج.م</span><button class="pill dark" data-add="${m.id}">${S.cart[m.id] ? 'أضف (' + ar(S.cart[m.id]) + ')' : 'أضف'}</button></div></article>`).join('');
+}
+function renderCart() {
+  const { count, total, fee } = totals();
+  $('navCount').textContent = ar(count);
+  $('bar').hidden = !count; $('barCount').textContent = ar(count); $('barTotal').textContent = ar(total);
+  $('empty').hidden = !!count; $('clear').hidden = !count;
+  $('lines').innerHTML = menu.filter(m => S.cart[m.id]).map(m => { const q = S.cart[m.id]; return `<div class="line"><div style="flex:1 1 auto"><div style="font-weight:700">${esc(m.name)}</div><div style="color:#c9bbb2;font-size:14px;white-space:nowrap">${ar(m.price)} ج.م للقطعة</div></div><div style="display:flex;align-items:center;gap:6px"><button class="q" data-dec="${m.id}" aria-label="إنقاص الكمية" style="border:2px solid #5a4a40;background:none;color:#fff">−</button><span style="min-width:28px;text-align:center;font-weight:800">${ar(q)}</span><button class="q" data-inc="${m.id}" aria-label="زيادة الكمية" style="border:0;background:var(--yel);color:var(--ink)">+</button></div><div style="width:84px;text-align:left;font-weight:800;white-space:nowrap">${ar(q * m.price)} ج.م</div></div>`; }).join('');
+  $('sub').textContent = ar(total) + ' ج.م';
+  $('fee').textContent = S.mode === 'delivery' ? (count ? ar(fee) + ' ج.م' : '—') : 'مجانًا';
+  $('grand').textContent = ar(total + fee) + ' ج.م'; $('grand2').textContent = ar(total + fee);
+}
+function renderForm() {
+  const del = S.mode === 'delivery';
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === S.mode));
+  $('addrWrap').hidden = !del; $('branchWrap').hidden = del;
+  $('pays').innerHTML = [['cash', del ? 'نقدًا عند الاستلام' : 'نقدًا في الفرع'], ['card', 'بطاقة بنكية'], ['wallet', 'محفظة إلكترونية']].map(([id, l]) => `<button type="button" class="tab" role="radio" aria-checked="${S.pay === id}" data-pay="${id}">${l}</button>`).join('');
+}
+const setQ = (id, q) => { if (q > 0) S.cart[id] = q; else delete S.cart[id]; $('err').hidden = true; renderItems(); renderCart(); };
+
+$('fBranch').innerHTML = branches.map(b => `<option>${esc(b.name)}</option>`).join('');
+$('brList').innerHTML = branches.map(b => `<div class="br"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d62828" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><strong style="font-size:18px">${esc(b.name)}</strong><div class="mute">${esc(b.area)}</div><div style="font-weight:700;color:var(--red)">${esc(b.hours)}</div></div></div>`).join('');
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.tab) { S.tab = t.dataset.tab; renderTabs(); renderItems(); }
+  else if (t.dataset.add) setQ(t.dataset.add, (S.cart[t.dataset.add] || 0) + 1);
+  else if (t.dataset.inc) setQ(t.dataset.inc, S.cart[t.dataset.inc] + 1);
+  else if (t.dataset.dec) setQ(t.dataset.dec, S.cart[t.dataset.dec] - 1);
+  else if (t.dataset.mode) { S.mode = t.dataset.mode; renderForm(); renderCart(); }
+  else if (t.dataset.pay) { S.pay = t.dataset.pay; renderForm(); }
+  else if (t.id === 'clear') { S.cart = {}; renderItems(); renderCart(); }
+  else if (t.id === 'newOrder') { S.cart = {}; $('fNote').value = ''; $('done').hidden = true; $('checkout').hidden = false; renderItems(); renderCart(); }
+});
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const { count, total, fee } = totals();
+  const name = $('fName').value.trim(), phone = $('fPhone').value.replace(/\s/g, ''), addr = $('fAddr').value.trim();
+  const fail = m => { $('err').textContent = m; $('err').hidden = false; };
+  if (!count) return fail('سلتك فارغة، يُرجى إضافة أصناف من القائمة أولًا.');
+  if (!name) return fail('يُرجى إدخال الاسم.');
+  if (!/^01[0125]\d{8}$/.test(phone)) return fail('يُرجى إدخال رقم هاتف محمول صحيح مكوّن من ١١ رقمًا ويبدأ بـ ٠١.');
+  if (S.mode === 'delivery' && addr.length < 8) return fail('يُرجى كتابة العنوان بالتفصيل.');
+  $('err').hidden = true;
+  $('doneTitle').textContent = `شكرًا لك يا ${name}، تم استلام طلبك!`;
+  const note = S.mode === 'delivery' ? 'يصلك خلال ٣٠ إلى ٤٥ دقيقة' : 'جاهز للاستلام من ' + $('fBranch').value + ' خلال ١٥ دقيقة';
+  $('doneInfo').textContent = `رقم الطلب #${ar(Math.floor(1000 + Math.random() * 9000))} · الإجمالي ${ar(total + fee)} ج.م · ${note}`;
+  $('checkout').hidden = true; $('done').hidden = false;
+  $('order').scrollIntoView();
+});
+['fName','fPhone','fAddr'].forEach(id => $(id).addEventListener('input', () => { $('err').hidden = true; }));
+
+renderTabs(); renderItems(); renderCart(); renderForm();
+}
+</script>
+</body>
+</html>
